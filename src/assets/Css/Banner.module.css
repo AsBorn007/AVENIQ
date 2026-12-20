@@ -1,0 +1,48 @@
+
+/* AVENIQ Slider */
+
+.aveniq-slider .swiper-pagination {
+  bottom: 25px !important;
+}
+
+.aveniq-slider .swiper-pagination-bullet {
+  width: 9px;
+  height: 9px;
+  background: #6545ED;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.aveniq-slider .swiper-pagination-bullet-active {
+  width: 28px;
+  border-radius: 20px;
+  opacity: 1;
+}
+
+.aveniq-slider .swiper-button-prev,
+.aveniq-slider .swiper-button-next {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  color: #6545ED;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.aveniq-slider .swiper-button-prev::after,
+.aveniq-slider .swiper-button-next::after {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .aveniq-slider .swiper-button-prev,
+  .aveniq-slider .swiper-button-next {
+    width: 34px;
+    height: 34px;
+  }
+
+  .aveniq-slider .swiper-pagination {
+    bottom: 12px !important;
+  }
+}
