@@ -1,7 +1,25 @@
 import { Heart, Star, ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
+import { UseWishListContext } from "../Context/WishlistContext";
 
 const Card = ({ cardDetails }) => {
+
+  const {wishList , setWishList} = UseWishListContext();
+  
+  const isWishListed = wishList.some(
+    (item) => item.id === cardDetails?.id
+  );
+  
+  const handleWishList = () => {
+  if (isWishListed) {
+    setWishList((prev) =>
+      prev.filter((item) => item.id !== cardDetails.id)
+    );
+  } else {
+    setWishList((prev) => [...prev, cardDetails]);
+  }
+};
+
   // Agar data undefined ho toh crash na ho, isliye safety check
   if (!cardDetails) return null;
 
@@ -17,7 +35,7 @@ const Card = ({ cardDetails }) => {
         )}
       </div>
       <button className="absolute top-3 right-3 z-10 p-2 bg-white/80 backdrop-blur-sm rounded-full text-text-muted hover:text-danger hover:bg-white transition-colors shadow-sm">
-        <Heart size={18} />
+        <Heart onClick={handleWishList} size={18}  className={isWishListed ? "fill-red-500" : ""}/>
       </button>
 
       {/* 2. IMAGE SECTION */}

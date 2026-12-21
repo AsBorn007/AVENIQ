@@ -79,6 +79,8 @@ const Header = () => {
                   onClick={()=>{
                     if(i === 0){
                       navigate("/login")
+                    }if(i === 1){
+                      navigate("/WislistsPage")
                     }
                   }}
                   className="text-[#6545ED] hover:text-[#4325B8] hover:scale-110 transition-all duration-200"

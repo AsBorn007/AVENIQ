@@ -23,6 +23,9 @@ const Shop = () => {
 
   const { products } = data;
 
+  
+  
+
   return (
     <WrapperContainerComponet>
       <div className="py-8">

@@ -11,6 +11,7 @@ import ReturnPolicy from "./Pages/ReturnPolicy";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import SingleProductPage from "./Pages/SingleProductPage";
 import Login from "./Pages/Login";
+import WislistsPage from "./Pages/WislistsPage";
 
 const router =  createBrowserRouter([
   {
@@ -63,6 +64,10 @@ const router =  createBrowserRouter([
       {
         element:<Login/>,
         path:"/login" , 
+      },
+      {
+        element:<WislistsPage/>,
+        path:"/WislistsPage" , 
       },
     ]
   }
