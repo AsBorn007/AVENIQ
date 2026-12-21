@@ -1,5 +1,5 @@
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import {
   loginWishlistCartIconsGroup,
@@ -15,7 +15,7 @@ const Header = () => {
 
   const { logo } = logoImage;
   const { message, links } = announcementData;
-
+ const navigate  =  useNavigate()
   return (
     <>
       {/* Scroll Progress Bar */}
@@ -76,6 +76,11 @@ const Header = () => {
               {Object.values(loginWishlistCartIconsGroup).map((Icon, i) => (
                 <button
                   key={i}
+                  onClick={()=>{
+                    if(i === 0){
+                      navigate("/login")
+                    }
+                  }}
                   className="text-[#6545ED] hover:text-[#4325B8] hover:scale-110 transition-all duration-200"
                 >
                   <Icon size={22} strokeWidth={1.8} />

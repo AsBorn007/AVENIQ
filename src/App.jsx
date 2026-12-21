@@ -10,6 +10,7 @@ import ShippingInfo from "./Pages/ShippingInfo";
 import ReturnPolicy from "./Pages/ReturnPolicy";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import SingleProductPage from "./Pages/SingleProductPage";
+import Login from "./Pages/Login";
 
 const router =  createBrowserRouter([
   {
@@ -20,7 +21,11 @@ const router =  createBrowserRouter([
         element:<Home/>,
         path:"/" , 
       },
-          {
+      
+      {
+        element: <ProtectedRoute />,
+        children: [
+             {
             element: <Shop />,
             path: "shop",
           },
@@ -28,15 +33,8 @@ const router =  createBrowserRouter([
             element: <SingleProductPage/>,
             path: "/product/:id",
           },
-      // {
-      //   element: <ProtectedRoute />,
-      //   children: [
-      //     {
-      //       element: <Shop />,
-      //       path: "shop",
-      //     },
-      //   ],
-      // },
+        ],
+      },
     
       {
         element:<Contact/>,
@@ -61,6 +59,10 @@ const router =  createBrowserRouter([
       {
         element:<PrivacyPolicy/>,
         path:"/privacy-policy" , 
+      },
+      {
+        element:<Login/>,
+        path:"/login" , 
       },
     ]
   }
